@@ -488,15 +488,21 @@
   }
   .header-main {
     height: 76px;
-    grid-template-columns: 1fr auto;
-    gap: 12px;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+  }
+  .mobile-menu-button {
+    justify-self: start;
+  }
+  .header-brand {
+    justify-self: center;
   }
   .header-logo {
     width: 86px;
     height: 70px;
   }
   .header-actions {
-    gap: 8px;
+    gap: 0;
   }
   .category-navigation {
     overflow-x: auto;

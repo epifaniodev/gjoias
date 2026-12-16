@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowRight,
   ChevronRight,
@@ -9,6 +10,7 @@ import {
   SearchX,
   ShieldCheck,
   Truck,
+  X,
 } from "lucide-react";
 
 import { CartDrawer } from "@/components/store/cart-drawer";
@@ -24,7 +26,7 @@ import {
   type Product,
 } from "@/data/products";
 import { addToCart, cartItemCount, type CartLine } from "@/lib/cart";
-import { searchProducts } from "@/lib/catalog";
+import { favoriteProducts, searchProducts } from "@/lib/catalog";
 
 const benefits = [
   { icon: Truck, title: "Enviamos para", description: "todo o Brasil" },
@@ -37,6 +39,7 @@ export function Storefront() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("Todos");
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const benefitsRef = useRef<HTMLDivElement>(null);
@@ -123,6 +126,8 @@ export function Storefront() {
         onSearchSubmit={submitSearch}
         cartCount={cartItemCount(cart)}
         onCartOpen={() => setCartOpen(true)}
+        onFavoritesOpen={() => setFavoritesOpen(true)}
+        favoritesCount={favorites.length}
         onCategorySelect={selectCategory}
         onScrollTo={scrollTo}
       />
@@ -392,6 +397,46 @@ export function Storefront() {
       </footer>
 
       <CartDrawer open={cartOpen} onOpenChange={setCartOpen} lines={cart} onLinesChange={setCart} />
+      <Dialog.Root open={favoritesOpen} onOpenChange={setFavoritesOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-brand-black/75" />
+          <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-lg flex-col bg-background text-foreground shadow-xl">
+            <div className="flex items-center justify-between border-b border-border p-5">
+              <div>
+                <Dialog.Title className="text-xl font-bold">Seus favoritos</Dialog.Title>
+                <Dialog.Description className="mt-1 text-sm text-muted-foreground">
+                  Produtos que você marcou com o coração.
+                </Dialog.Description>
+              </div>
+              <Dialog.Close
+                aria-label="Fechar favoritos"
+                className="rounded-md p-3 focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <X className="size-5" />
+              </Dialog.Close>
+            </div>
+            <div className="flex-1 overflow-y-auto p-5">
+              {favorites.length === 0 ? (
+                <p className="py-12 text-center text-muted-foreground">
+                  Você ainda não tem favoritos. Toque no coração de um produto para adicioná-lo.
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  {favoriteProducts(products, favorites).map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      favorite
+                      onToggleFavorite={toggleFavorite}
+                      onAdd={addProduct}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   );
 }

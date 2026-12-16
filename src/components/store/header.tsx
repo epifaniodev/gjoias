@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ChevronDown, Search, ShoppingCart, UserRound } from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
 
 import { logoImageUrl, products, type CategoryFilter } from "@/data/products";
 
@@ -12,6 +13,8 @@ interface HeaderProps {
   onSearchSubmit: () => void;
   cartCount: number;
   onCartOpen: () => void;
+  onFavoritesOpen: () => void;
+  favoritesCount: number;
   onCategorySelect: (category: CategoryFilter) => void;
   onScrollTo: (id: string) => void;
 }
@@ -104,15 +107,19 @@ export function Header({
   onSearchSubmit,
   cartCount,
   onCartOpen,
+  onFavoritesOpen,
+  favoritesCount,
   onCategorySelect,
   onScrollTo,
 }: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onSearchSubmit();
   }
 
   function selectCategory(category: CategoryFilter) {
+    setMenuOpen(false);
     onCategorySelect(category);
   }
 
@@ -122,8 +129,16 @@ export function Header({
         <div className="header-main store-container grid grid-cols-[1fr_auto] items-center">
           <button
             type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Abrir menu"
+            className="mobile-menu-button rounded-md p-3 text-cream focus-visible:ring-2 focus-visible:ring-gold md:hidden"
+          >
+            <Menu className="size-6" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
             onClick={() => onScrollTo("inicio")}
-            className="flex w-fit items-center gap-3 rounded-sm text-left outline-hidden focus-visible:ring-2 focus-visible:ring-gold"
+            className="header-brand flex w-fit items-center gap-3 rounded-sm text-left outline-hidden focus-visible:ring-2 focus-visible:ring-gold"
             aria-label="GJoias — voltar ao início"
           >
             <img src={logoImageUrl} alt="GJoias" width={640} height={640} className="header-logo" />
@@ -151,7 +166,24 @@ export function Header({
           </form>
 
           <div className="header-actions flex items-center justify-end gap-2">
-            <UserRound className="account-icon" strokeWidth={1.6} aria-hidden="true" />
+            <UserRound
+              className="account-icon hidden md:block"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+            <button
+              type="button"
+              onClick={onFavoritesOpen}
+              aria-label="Abrir favoritos"
+              className="relative rounded-md p-2 text-cream outline-hidden hover:text-gold focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <Heart className="size-6" strokeWidth={1.6} aria-hidden="true" />
+              {favoritesCount > 0 ? (
+                <span className="absolute -top-1 -right-1 rounded-full bg-gold px-1 text-[10px] font-bold text-brand-black">
+                  {favoritesCount}
+                </span>
+              ) : null}
+            </button>
             <button
               type="button"
               onClick={onCartOpen}
@@ -187,7 +219,7 @@ export function Header({
       </div>
 
       <nav
-        className="category-navigation bg-cream text-brand-black"
+        className="category-navigation hidden bg-cream text-brand-black md:block"
         aria-label="Navegação principal"
       >
         <div className="header-nav store-container flex items-center justify-center">
@@ -220,6 +252,63 @@ export function Header({
           </button>
         </div>
       </nav>
+      <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-brand-black/75" />
+          <Dialog.Content className="fixed inset-y-0 left-0 z-50 w-[85%] max-w-sm overflow-y-auto bg-background p-6 text-foreground shadow-xl">
+            <div className="flex items-center justify-between">
+              <Dialog.Title className="text-xl font-bold">Menu</Dialog.Title>
+              <Dialog.Close
+                aria-label="Fechar menu"
+                className="rounded-md p-3 focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <X className="size-5" />
+              </Dialog.Close>
+            </div>
+            <Dialog.Description className="mt-2 text-sm text-muted-foreground">
+              Explore as categorias da GJoias.
+            </Dialog.Description>
+            <nav aria-label="Categorias do menu" className="mt-6 flex flex-col">
+              <button
+                className="border-b border-border py-4 text-left font-semibold"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onScrollTo("inicio");
+                }}
+              >
+                Início
+              </button>
+              {categoryLinks.map((link) => (
+                <button
+                  key={link.value}
+                  className="border-b border-border py-4 text-left font-semibold"
+                  onClick={() => selectCategory(link.value)}
+                >
+                  {link.label}
+                </button>
+              ))}
+              <button
+                className="border-b border-border py-4 text-left font-semibold"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onFavoritesOpen();
+                }}
+              >
+                Favoritos
+              </button>
+              <button
+                className="border-b border-border py-4 text-left font-semibold"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onScrollTo("atacado");
+                }}
+              >
+                Atacado
+              </button>
+            </nav>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </header>
   );
 }

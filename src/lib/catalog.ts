@@ -1,5 +1,9 @@
 import type { CategoryFilter, Product } from "@/data/products";
 
+export function favoriteProducts(catalog: Product[], favorites: string[]) {
+  return catalog.filter((product) => favorites.includes(product.id));
+}
+
 function normalize(value: string) {
   return value
     .normalize("NFD")
