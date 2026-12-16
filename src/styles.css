@@ -488,6 +488,24 @@
   .header-actions {
     gap: 8px;
   }
+  .category-navigation {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .header-nav {
+    width: max-content;
+    min-width: 100%;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-inline: 16px;
+    height: 48px;
+  }
+  .header-nav button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    height: 48px;
+    font-size: 14px;
+  }
   .account-icon {
     width: 23px;
     height: 23px;

@@ -22,6 +22,7 @@ import {
   type Product,
 } from "@/data/products";
 import { addToCart, cartItemCount, type CartLine } from "@/lib/cart";
+import { searchProducts } from "@/lib/catalog";
 
 const benefits = [
   { icon: Truck, title: "Enviamos para", description: "todo o Brasil" },
@@ -30,13 +31,6 @@ const benefits = [
   { icon: Package, title: "Atacado", description: "para revendedores" },
 ];
 
-function normalize(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("pt-BR");
-}
-
 export function Storefront() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("Todos");
@@ -44,26 +38,17 @@ export function Storefront() {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
 
-  const visibleProducts = useMemo(() => {
-    const normalizedQuery = normalize(query.trim());
-
-    return products.filter((product) => {
-      const matchesCategory = category === "Todos" || product.category === category;
-      const matchesQuery =
-        normalizedQuery.length === 0 ||
-        normalize(`${product.name} ${product.category} ${product.detail}`).includes(
-          normalizedQuery,
-        );
-
-      return matchesCategory && matchesQuery;
-    });
-  }, [category, query]);
+  const visibleProducts = useMemo(
+    () => searchProducts(products, query, category),
+    [category, query],
+  );
 
   function scrollTo(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function selectCategory(nextCategory: CategoryFilter) {
+    setQuery("");
     setCategory(nextCategory);
     scrollTo("produtos");
   }
@@ -89,7 +74,10 @@ export function Storefront() {
     <div id="inicio" className="min-h-screen bg-background text-foreground">
       <Header
         query={query}
-        onQueryChange={setQuery}
+        onQueryChange={(value) => {
+          setQuery(value);
+          setCategory("Todos");
+        }}
         onSearchSubmit={submitSearch}
         cartCount={cartItemCount(cart)}
         onCartOpen={() => setCartOpen(true)}

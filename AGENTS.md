@@ -36,3 +36,4 @@ use the editor.
 - Keep catalog content in `src/data/products.ts`, reusable storefront UI in `src/components/store/`, and cart calculations in `src/lib/cart.ts` so route files remain composition-only and pricing rules stay testable.
 
 - Keep reference storefront proportions in the semantic storefront classes in `src/styles.css`; presentation-only revisions must preserve catalog and cart behavior.
+- Share catalog matching through `src/lib/catalog.ts` so instant search suggestions and the product grid return consistent results.

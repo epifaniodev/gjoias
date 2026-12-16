@@ -10,3 +10,9 @@
 
 - [x] Reproduzir proporções, tipografia, cabeçalho, categorias e cartões da referência, mantendo a logo e as fotos enviadas.
 - [x] Conferir o visual no computador e no celular e testar busca e sacola.
+
+## Logo, menu e busca
+
+- [x] Aplicar a logo transparente no cabeçalho e rodapé.
+- [x] Mostrar as categorias em uma linha deslizável no celular.
+- [x] Exibir resultados da busca enquanto o visitante digita e verificar no navegador.

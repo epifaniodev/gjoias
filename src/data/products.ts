@@ -1,5 +1,5 @@
 import heroAsset from "@/assets/presente-de-natal.webp.asset.json";
-import logoAsset from "@/assets/gjoias-natal-logo.webp.asset.json";
+import logoAsset from "@/assets/gjoias-transparent.png.asset.json";
 import kitCruzPlacasAsset from "@/assets/products/kit-cordoes-cruz-placas.webp.asset.json";
 import relogiosDuoVerdeAsset from "@/assets/products/relogios-duo-verde.webp.asset.json";
 import relogiosDuoClassicoAsset from "@/assets/products/relogios-duo-classico.webp.asset.json";
