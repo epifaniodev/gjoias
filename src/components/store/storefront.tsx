@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronRight,
   CreditCard,
   Package,
+  Pause,
+  Play,
   SearchX,
   ShieldCheck,
   Truck,
@@ -37,6 +39,46 @@ export function Storefront() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const benefitsRef = useRef<HTMLDivElement>(null);
+  const [benefitsPlaying, setBenefitsPlaying] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setBenefitsPlaying(!preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!benefitsPlaying) return;
+    let frame = 0;
+    let previous = 0;
+    let direction = 1;
+    let position = benefitsRef.current?.scrollLeft ?? 0;
+    function advance(time: number) {
+      const strip = benefitsRef.current;
+      if (strip && window.matchMedia("(max-width: 767px)").matches) {
+        const limit = strip.scrollWidth - strip.clientWidth;
+        if (previous && limit > 0) {
+          position += direction * Math.min(time - previous, 50) * 0.03;
+          if (position >= limit) {
+            position = limit;
+            direction = -1;
+          }
+          if (position <= 0) {
+            position = 0;
+            direction = 1;
+          }
+          strip.scrollLeft = position;
+        }
+      }
+      previous = time;
+      frame = window.requestAnimationFrame(advance);
+    }
+    frame = window.requestAnimationFrame(advance);
+    return () => window.cancelAnimationFrame(frame);
+  }, [benefitsPlaying]);
 
   const visibleProducts = useMemo(
     () => searchProducts(products, query, category),
@@ -88,8 +130,12 @@ export function Storefront() {
       <main>
         <Hero onShop={() => selectCategory("Todos")} />
 
-        <section className="store-benefits bg-background" aria-label="Vantagens da loja">
-          <div className="benefits-inner store-container grid grid-cols-2 md:grid-cols-4">
+        <section className="store-benefits relative bg-background" aria-label="Vantagens da loja">
+          <div
+            ref={benefitsRef}
+            onTouchStart={() => setBenefitsPlaying(false)}
+            className="benefits-inner store-container grid grid-cols-2 md:grid-cols-4"
+          >
             {benefits.map((benefit, index) => (
               <div
                 key={benefit.title}
@@ -113,6 +159,19 @@ export function Storefront() {
               </div>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setBenefitsPlaying((playing) => !playing)}
+            className="benefits-control absolute right-2 bottom-0 flex items-center gap-1 rounded-sm px-2 py-1 text-[10px] text-muted-foreground focus-visible:ring-2 focus-visible:ring-gold md:hidden"
+            aria-label={benefitsPlaying ? "Pausar benefícios" : "Reproduzir benefícios"}
+          >
+            {benefitsPlaying ? (
+              <Pause className="size-3" aria-hidden="true" />
+            ) : (
+              <Play className="size-3" aria-hidden="true" />
+            )}
+            {benefitsPlaying ? "Pausar" : "Reproduzir"}
+          </button>
         </section>
 
         <section className="category-section store-container" aria-labelledby="categories-title">

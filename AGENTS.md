@@ -37,3 +37,4 @@ use the editor.
 
 - Keep reference storefront proportions in the semantic storefront classes in `src/styles.css`; presentation-only revisions must preserve catalog and cart behavior.
 - Share catalog matching through `src/lib/catalog.ts` so instant search suggestions and the product grid return consistent results.
+- Keep benefits autoplay mobile-only, cancellable and disabled by default for reduced-motion visitors to preserve accessible motion controls.

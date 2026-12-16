@@ -311,7 +311,17 @@
   gap: 12px;
 }
 .category-card {
-  aspect-ratio: 1.42;
+  aspect-ratio: 1;
+}
+.category-card img {
+  object-position: center;
+  object-fit: contain;
+}
+.benefits-inner {
+  scrollbar-width: none;
+}
+.benefits-inner::-webkit-scrollbar {
+  display: none;
 }
 .category-label {
   bottom: 16px;
@@ -554,9 +564,8 @@
     height: auto;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
     padding-inline: 16px;
-    padding-block: 22px;
+    padding-block: 22px 30px;
   }
   .benefit,
   .benefit:first-child {
