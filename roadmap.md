@@ -1,5 +1,12 @@
 # Roadmap
 
+## Revisão da navegação e visual
+
+- [x] Unificar cabeçalho e rodapé em todas as páginas.
+- [x] Tornar filtros, categoria ativa e busca claros e consistentes.
+- [x] Melhorar a página de produto no celular sem mudar preços ou regras da sacola.
+- [x] Testar navegação, filtros e compra demonstrativa no celular e computador.
+
 - [x] Analisar a referência visual e identificar as 11 fotos de produtos.
 - [x] Otimizar e publicar as imagens do banner, da marca e dos produtos.
 - [x] Recriar a loja GJoias com banner de Natal, categorias, benefícios e catálogo.

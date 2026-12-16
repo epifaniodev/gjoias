@@ -3,12 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { UserRound, MapPin, Truck, CreditCard, Lock } from "lucide-react";
 import { cartTotal, formatPrice } from "@/lib/cart";
 import { useStore } from "./store-context";
-import { PageShell } from "./page-shell";
 export function CheckoutPage() {
   const store = useStore();
   const [confirmed, setConfirmed] = useState(false);
   return (
-    <PageShell>
+    <>
       <div className="checkout-steps">
         <span className="active">
           1<br />
@@ -139,6 +138,6 @@ export function CheckoutPage() {
           <Link to="/catalogo">Explorar produtos</Link>
         </div>
       )}
-    </PageShell>
+    </>
   );
 }

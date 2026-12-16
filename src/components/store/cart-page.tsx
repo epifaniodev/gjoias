@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingCart, Minus, Plus, Trash2, Lock, Heart, ChevronLeft } from "lucide-react";
 import { formatPrice, cartTotal, cartItemCount } from "@/lib/cart";
-import { PageShell } from "./page-shell";
 import { useStore } from "./store-context";
 export function CartPage() {
   const store = useStore();
   return (
-    <PageShell>
+    <>
       <div className="page-heading">
         <ShoppingCart size={40} />
         <div>
@@ -100,6 +99,6 @@ export function CartPage() {
           </Link>
         </div>
       )}
-    </PageShell>
+    </>
   );
 }

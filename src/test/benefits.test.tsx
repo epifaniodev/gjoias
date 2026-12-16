@@ -2,6 +2,10 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Storefront } from "@/components/store/storefront";
 import { StoreProvider } from "@/components/store/store-context";
+import type { ReactNode } from "react";
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({ children }: { children: ReactNode }) => <span>{children}</span>,
+}));
 
 vi.mock("@/components/store/header", () => ({ Header: () => null }));
 vi.mock("@/components/store/hero", () => ({ Hero: () => null }));

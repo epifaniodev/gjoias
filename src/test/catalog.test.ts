@@ -3,6 +3,25 @@ import { products } from "@/data/products";
 import { favoriteProducts, searchProducts, sortProducts } from "@/lib/catalog";
 
 describe("Busca dinâmica de produtos", () => {
+  it("filtra as categorias sem misturar produtos de outras seleções", () => {
+    expect(searchProducts(products, "", "Relógios").map((p) => p.id)).toEqual([
+      "relogios-duo-verde",
+      "relogios-duo-classico",
+    ]);
+    expect(searchProducts(products, "", "Cordões").map((p) => p.id)).toEqual([
+      "selecao-branco-gold",
+      "selecao-sao-bento",
+      "selecao-duas-cruzes",
+    ]);
+    expect(searchProducts(products, "", "Todos")).toHaveLength(11);
+  });
+  it("combina busca e categoria e recupera a seleção ao limpar a busca", () => {
+    expect(searchProducts(products, "verde", "Cordões")).toEqual([]);
+    expect(searchProducts(products, "verde", "Relógios").map((p) => p.id)).toEqual([
+      "relogios-duo-verde",
+    ]);
+    expect(searchProducts(products, "", "Relógios")).toHaveLength(2);
+  });
   it("ordena preços sem mudar a seleção original", () => {
     const selected = products.slice(0, 3);
     expect(sortProducts(selected, "menor").map((p) => p.price)).toEqual([349.9, 429.9, 459.9]);

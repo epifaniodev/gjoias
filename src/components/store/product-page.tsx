@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { products, type Product } from "@/data/products";
 import { formatPrice } from "@/lib/cart";
-import { PageShell } from "./page-shell";
 import { useStore } from "./store-context";
 import { ProductCard } from "./product-card";
 
@@ -21,7 +20,7 @@ export function ProductPage({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   return (
-    <PageShell>
+    <>
       <p className="replica-breadcrumb">
         <Link to="/">Início</Link> ›{" "}
         <Link to="/categoria/$categoria" params={{ categoria: product.category }}>
@@ -31,6 +30,7 @@ export function ProductPage({ product }: { product: Product }) {
       </p>
       <section className="product-detail-layout">
         <div className="detail-gallery">
+          <span className="detail-photo-label">{product.category}</span>
           <img
             src={product.image}
             alt={product.alt}
@@ -43,16 +43,20 @@ export function ProductPage({ product }: { product: Product }) {
           <p className="detail-category">{product.category}</p>
           <h1>{product.name}</h1>
           <p className="text-muted-foreground">{product.detail}</p>
-          <p className="detail-price">{formatPrice(product.price)}</p>
+          <div className="detail-price-block">
+            <p className="detail-price">{formatPrice(product.price)}</p>
+            <span>Preço demonstrativo</span>
+          </div>
           <p className="detail-description">
             Uma seleção GJoias para presentear com estilo, significado e brilho. Confira as peças na
             imagem do produto.
           </p>
-          <p>Quantidade:</p>
+          <p className="detail-quantity-label">Escolha a quantidade</p>
           <div className="detail-buy">
             <div className="quantity-control">
               <button
                 aria-label="Diminuir quantidade"
+                disabled={quantity === 1}
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
               >
                 <Minus size={16} />
@@ -84,13 +88,27 @@ export function ProductPage({ product }: { product: Product }) {
             </button>
           </div>
           {added ? (
-            <p role="status" className="mt-4">
+            <p role="status" className="detail-added">
               Adicionado ao carrinho.{" "}
               <Link to="/carrinho" className="text-gold-dark underline">
                 Ver carrinho
               </Link>
             </p>
           ) : null}
+          <details className="detail-info" open>
+            <summary>Sobre este produto</summary>
+            <p>
+              {product.detail}. A foto mostra a seleção enviada pela GJoias. Para esta demonstração,
+              o nome e o preço são fictícios.
+            </p>
+          </details>
+          <details className="detail-info">
+            <summary>Entrega e compra demonstrativa</summary>
+            <p>
+              O frete será calculado posteriormente. A finalização atual não envia pedidos nem
+              realiza cobranças.
+            </p>
+          </details>
         </div>
       </section>
       <div className="replica-benefits">
@@ -129,6 +147,6 @@ export function ProductPage({ product }: { product: Product }) {
             ))}
         </div>
       </section>
-    </PageShell>
+    </>
   );
 }

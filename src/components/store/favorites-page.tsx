@@ -3,13 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { products } from "@/data/products";
 import { favoriteProducts } from "@/lib/catalog";
 import { useStore } from "./store-context";
-import { PageShell } from "./page-shell";
 import { ProductCard } from "./product-card";
 export function FavoritesPage() {
   const store = useStore();
   const list = favoriteProducts(products, store.favorites);
   return (
-    <PageShell>
+    <>
       <div className="page-heading">
         <Heart className="text-gold" size={42} />
         <div>
@@ -41,6 +40,6 @@ export function FavoritesPage() {
           </Link>
         </div>
       )}
-    </PageShell>
+    </>
   );
 }

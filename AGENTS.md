@@ -40,3 +40,5 @@ use the editor.
 - Keep benefits autoplay mobile-only, cancellable and disabled by default for reduced-motion visitors to preserve accessible motion controls.
 - Share session-only demonstration cart and favorites through StoreProvider above Outlet so navigation between storefront pages retains selections; do not persist customer data in browser storage.
 - Keep screenshot-driven page composition in store UI modules and metadata/search validation in route files so all storefront pages remain independently addressable.
+- Render PageShell once around Outlet inside StoreProvider in the root layout; page modules contain only their content so header, footer and navigation stay identical across routes.
+- Category navigation clears the prior search and uses the shared catalog matcher; display active categories and result counts so visitors can understand the filtered selection.
