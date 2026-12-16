@@ -151,7 +151,6 @@ export function CatalogPage({ category, query, sort, onChange }: Props) {
                 favorite={store.favorites.includes(product.id)}
                 onToggleFavorite={store.toggleFavorite}
                 onAdd={store.addProduct}
-                {...(!category ? { buyLabel: "Comprar" } : {})}
               />
             ))}
           </div>

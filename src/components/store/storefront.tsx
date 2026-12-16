@@ -12,7 +12,7 @@ import {
 
 import { Hero } from "@/components/store/hero";
 import { ProductCard } from "@/components/store/product-card";
-import { categoryCards, categoryFilters, products, type CategoryFilter } from "@/data/products";
+import { categoryCards, products, type CategoryFilter } from "@/data/products";
 import { useStore } from "@/components/store/store-context";
 import { searchProducts } from "@/lib/catalog";
 
@@ -182,49 +182,18 @@ export function Storefront({
             </h2>
             <span className="heading-rule block bg-gold" aria-hidden="true" />
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              selectCategory("Todos");
-            }}
+          <Link
+            to="/catalogo"
+            search={{ q: "", sort: "destaques" }}
             className="all-products flex items-center gap-1 rounded-sm font-bold text-foreground outline-hidden transition-colors hover:text-gold-dark focus-visible:ring-2 focus-visible:ring-gold"
           >
             Ver todos os produtos
             <ChevronRight className="size-4" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
 
-        <div className="home-catalog-filters">
-          <div
-            className="mt-3 flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label="Filtrar produtos por categoria"
-          >
-            {categoryFilters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                onClick={() => onFilterChange("", filter)}
-                className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-gold ${
-                  category === filter
-                    ? "border-brand-black bg-brand-black text-cream"
-                    : "border-border bg-card text-muted-foreground hover:border-gold hover:text-gold-dark"
-                }`}
-                aria-pressed={category === filter}
-              >
-                {filter}
-              </button>
-            ))}
-            <span
-              className="ml-auto text-xs font-semibold text-muted-foreground"
-              aria-live="polite"
-            >
-              {visibleProducts.length} {visibleProducts.length === 1 ? "produto" : "produtos"}
-            </span>
-          </div>
-        </div>
         {visibleProducts.length > 0 ? (
-          <div className="product-grid grid grid-cols-2 md:grid-cols-4">
+          <div className="replica-product-grid">
             {visibleProducts.map((product) => (
               <ProductCard
                 key={product.id}

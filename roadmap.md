@@ -1,5 +1,12 @@
 # Roadmap
 
+## Cartões e WhatsApp
+
+- [x] Remover a faixa extra de filtros e ligar “Ver todos os produtos” ao catálogo.
+- [x] Padronizar os cartões de produto conforme o print em todas as grades.
+- [x] Mostrar o botão flutuante com o símbolo do WhatsApp e conferir no celular e computador.
+- [ ] Ligar o contato ao número real do WhatsApp da loja — aguardando o número.
+
 ## Revisão da navegação e visual
 
 - [x] Unificar cabeçalho e rodapé em todas as páginas.

@@ -7,6 +7,7 @@ import { searchProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/cart";
 import { useStore } from "./store-context";
 import { cartItemCount } from "@/lib/cart";
+import { WhatsAppContact } from "./whatsapp-contact";
 
 export function PageShell({ children }: { children: ReactNode }) {
   const { favorites, cart } = useStore();
@@ -192,6 +193,7 @@ export function PageShell({ children }: { children: ReactNode }) {
           <span>Catálogo demonstrativo. Nomes e preços fictícios.</span>
         </div>
       </footer>
+      <WhatsAppContact />
     </div>
   );
 }

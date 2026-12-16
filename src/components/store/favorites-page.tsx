@@ -26,7 +26,6 @@ export function FavoritesPage() {
               favorite
               onToggleFavorite={store.toggleFavorite}
               onAdd={store.addProduct}
-              buyLabel="Adicionar ao carrinho"
             />
           ))}
         </div>

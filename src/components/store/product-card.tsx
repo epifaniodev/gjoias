@@ -9,20 +9,11 @@ interface ProductCardProps {
   favorite: boolean;
   onToggleFavorite: (productId: string) => void;
   onAdd: (product: Product) => void;
-  buyLabel?: string;
 }
 
-export function ProductCard({
-  product,
-  favorite,
-  onToggleFavorite,
-  onAdd,
-  buyLabel,
-}: ProductCardProps) {
+export function ProductCard({ product, favorite, onToggleFavorite, onAdd }: ProductCardProps) {
   return (
-    <article
-      className={`product-card group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-gold/45 ${buyLabel ? "full-buy-card" : ""}`}
-    >
+    <article className="product-card group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-gold/45">
       <div className="product-photo relative overflow-hidden bg-secondary">
         <Link to="/produto/$id" params={{ id: product.id }} aria-label={`Ver ${product.name}`}>
           <img
@@ -70,7 +61,6 @@ export function ProductCard({
             aria-label={`Adicionar ${product.name} à sacola`}
           >
             <ShoppingCart className="size-5" strokeWidth={1.8} aria-hidden="true" />
-            {buyLabel ? <span>{buyLabel}</span> : null}
           </button>
         </div>
       </div>
