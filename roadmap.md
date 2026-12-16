@@ -5,3 +5,8 @@
 - [x] Recriar a loja GJoias com banner de Natal, categorias, benefícios e catálogo.
 - [x] Adicionar preços fictícios, busca, filtros e sacola funcional.
 - [x] Verificar aparência, interações, testes e ausência de erros.
+
+## Ajuste à referência enviada
+
+- [x] Reproduzir proporções, tipografia, cabeçalho, categorias e cartões da referência, mantendo a logo e as fotos enviadas.
+- [x] Conferir o visual no computador e no celular e testar busca e sacola.

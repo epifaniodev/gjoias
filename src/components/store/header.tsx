@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Crown, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
 
-import type { CategoryFilter } from "@/data/products";
+import { logoImageUrl, type CategoryFilter } from "@/data/products";
 
 interface HeaderProps {
   query: string;
@@ -76,22 +76,23 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-40 shadow-lg shadow-brand-black/10">
+    <header className="store-header sticky top-0 z-40">
       <div className="bg-brand-black text-cream">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-5 py-4 sm:px-8 lg:grid-cols-[240px_minmax(280px,640px)_240px] lg:justify-between lg:px-12">
+        <div className="header-main store-container grid grid-cols-[1fr_auto] items-center">
           <button
             type="button"
             onClick={() => onScrollTo("inicio")}
             className="flex w-fit items-center gap-3 rounded-sm text-left outline-hidden focus-visible:ring-2 focus-visible:ring-gold"
             aria-label="GJoias — voltar ao início"
           >
-            <Crown className="size-9 text-gold" strokeWidth={1.5} aria-hidden="true" />
-            <span className="font-display text-3xl font-semibold tracking-[0.24em] text-cream">
-              GJOIAS
-            </span>
+            <img src={logoImageUrl} alt="GJoias" width={640} height={640} className="header-logo" />
           </button>
 
-          <form onSubmit={submitSearch} className="relative hidden lg:block" role="search">
+          <form
+            onSubmit={submitSearch}
+            className="header-search relative hidden md:block"
+            role="search"
+          >
             <label htmlFor="desktop-search" className="sr-only">
               Buscar produtos
             </label>
@@ -103,18 +104,19 @@ export function Header({
               id="desktop-search"
               query={query}
               onQueryChange={onQueryChange}
-              className="h-12 w-full rounded-md border border-cream/10 bg-brand-surface pr-4 pl-12 text-sm text-cream outline-hidden placeholder:text-cream/45 focus:border-gold focus:ring-2 focus:ring-gold/30"
+              className="desktop-search h-12 w-full rounded-md bg-brand-surface pr-4 pl-12 text-sm text-cream outline-hidden placeholder:text-cream/60 focus:ring-2 focus:ring-gold/30"
             />
           </form>
 
-          <div className="flex items-center justify-end gap-2">
+          <div className="header-actions flex items-center justify-end gap-2">
+            <UserRound className="account-icon" strokeWidth={1.6} aria-hidden="true" />
             <button
               type="button"
               onClick={onCartOpen}
               className="relative rounded-md p-3 text-cream transition-colors outline-hidden hover:bg-cream/10 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold"
               aria-label="Abrir sacola"
             >
-              <ShoppingBag className="size-6" strokeWidth={1.6} aria-hidden="true" />
+              <ShoppingCart className="size-6" strokeWidth={1.6} aria-hidden="true" />
               <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-extrabold text-brand-black">
                 {cartCount}
               </span>
@@ -122,7 +124,7 @@ export function Header({
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-md p-3 text-cream transition-colors outline-hidden hover:bg-cream/10 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+              className="rounded-md p-3 text-cream transition-colors outline-hidden hover:bg-cream/10 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold md:hidden"
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menuOpen}
             >
@@ -135,7 +137,7 @@ export function Header({
           </div>
         </div>
 
-        <div className="px-5 pb-4 sm:px-8 lg:hidden">
+        <div className="px-5 pb-4 sm:px-8 md:hidden">
           <form onSubmit={submitSearch} className="relative" role="search">
             <label htmlFor="mobile-search" className="sr-only">
               Buscar produtos
@@ -154,12 +156,12 @@ export function Header({
         </div>
       </div>
 
-      <nav className="hidden bg-cream text-brand-black lg:block" aria-label="Navegação principal">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-12 px-12">
+      <nav className="hidden bg-cream text-brand-black md:block" aria-label="Navegação principal">
+        <div className="header-nav store-container flex items-center justify-center">
           <button
             type="button"
             onClick={() => onScrollTo("inicio")}
-            className="border-b-2 border-gold px-2 py-5 text-sm font-bold text-gold-dark transition-colors hover:text-gold-dark"
+            className="border-b-2 border-gold px-2 py-3 text-sm font-bold text-gold-dark transition-colors hover:text-gold-dark"
           >
             Início
           </button>
@@ -168,15 +170,18 @@ export function Header({
               key={link.value}
               type="button"
               onClick={() => selectCategory(link.value)}
-              className="border-b-2 border-transparent px-2 py-5 text-sm font-semibold transition-colors hover:border-gold hover:text-gold-dark"
+              className="border-b-2 border-transparent px-2 py-3 text-sm font-semibold transition-colors hover:border-gold hover:text-gold-dark"
             >
               {link.label}
+              {link.value === "Cordões" ? (
+                <ChevronDown className="ml-1 inline size-3" aria-hidden="true" />
+              ) : null}
             </button>
           ))}
           <button
             type="button"
             onClick={() => onScrollTo("atacado")}
-            className="border-b-2 border-transparent px-2 py-5 text-sm font-semibold transition-colors hover:border-gold hover:text-gold-dark"
+            className="border-b-2 border-transparent px-2 py-3 text-sm font-semibold transition-colors hover:border-gold hover:text-gold-dark"
           >
             Atacado
           </button>
@@ -185,7 +190,7 @@ export function Header({
 
       {menuOpen ? (
         <nav
-          className="border-t border-border bg-cream px-5 py-4 text-brand-black lg:hidden"
+          className="border-t border-border bg-cream px-5 py-4 text-brand-black md:hidden"
           aria-label="Navegação móvel"
         >
           <div className="mx-auto grid max-w-lg grid-cols-2 gap-2">

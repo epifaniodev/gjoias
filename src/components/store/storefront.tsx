@@ -6,7 +6,6 @@ import {
   Package,
   SearchX,
   ShieldCheck,
-  Sparkles,
   Truck,
 } from "lucide-react";
 
@@ -99,27 +98,27 @@ export function Storefront() {
       />
 
       <main>
-        <Hero onShop={() => selectCategory("Todos")} onKits={() => selectCategory("Kits")} />
+        <Hero onShop={() => selectCategory("Todos")} />
 
-        <section className="border-b border-border bg-cream" aria-label="Vantagens da loja">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-2 px-5 py-7 sm:px-8 lg:grid-cols-4 lg:px-12">
+        <section className="store-benefits bg-background" aria-label="Vantagens da loja">
+          <div className="benefits-inner store-container grid grid-cols-2 md:grid-cols-4">
             {benefits.map((benefit, index) => (
               <div
                 key={benefit.title}
-                className={`flex items-center gap-3 px-2 py-4 sm:gap-4 lg:px-8 ${
-                  index > 0 ? "lg:border-l lg:border-border" : ""
+                className={`benefit flex items-center ${
+                  index > 0 ? "md:border-l md:border-border" : ""
                 }`}
               >
                 <benefit.icon
-                  className="size-8 shrink-0 text-brand-black"
+                  className="benefit-icon shrink-0 text-brand-black"
                   strokeWidth={1.4}
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <h2 className="text-xs leading-tight font-extrabold text-brand-black sm:text-sm">
+                  <h2 className="benefit-title leading-tight font-extrabold text-brand-black">
                     {benefit.title}
                   </h2>
-                  <p className="mt-0.5 text-xs leading-tight text-muted-foreground sm:text-sm">
+                  <p className="benefit-detail mt-0.5 leading-tight text-muted-foreground">
                     {benefit.description}
                   </p>
                 </div>
@@ -128,20 +127,17 @@ export function Storefront() {
           </div>
         </section>
 
-        <section
-          className="mx-auto max-w-[1440px] px-5 pt-10 sm:px-8 lg:px-12"
-          aria-labelledby="categories-title"
-        >
+        <section className="category-section store-container" aria-labelledby="categories-title">
           <h2 id="categories-title" className="sr-only">
             Compre por categoria
           </h2>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+          <div className="category-grid grid grid-cols-2 md:grid-cols-4">
             {categoryCards.map((card) => (
               <button
                 key={card.name}
                 type="button"
                 onClick={() => selectCategory(card.name)}
-                className="group relative isolate aspect-[4/3] overflow-hidden rounded-xl bg-brand-black text-left shadow-sm outline-hidden focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="category-card group relative isolate overflow-hidden rounded-lg bg-brand-black text-left outline-hidden focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                 aria-label={`Ver categoria ${card.name}`}
               >
                 <img
@@ -153,10 +149,10 @@ export function Storefront() {
                   className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 -z-10 bg-linear-to-t from-brand-black via-brand-black/20 to-transparent" />
-                <span className="absolute right-4 bottom-4 left-4 flex items-center justify-between text-base font-extrabold text-cream sm:text-xl">
+                <span className="category-label absolute flex items-center gap-2 font-extrabold text-cream">
                   {card.name}
                   <ChevronRight
-                    className="size-5 text-gold transition-transform group-hover:translate-x-1"
+                    className="size-4 text-cream transition-transform group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </span>
@@ -167,22 +163,15 @@ export function Storefront() {
 
         <section
           id="produtos"
-          className="mx-auto max-w-[1440px] scroll-mt-40 px-5 py-12 sm:px-8 lg:px-12 lg:py-16"
+          className="products-section store-container scroll-mt-40"
           aria-labelledby="products-title"
         >
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="products-heading flex items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-gold-dark uppercase">
-                <Sparkles className="size-4" aria-hidden="true" />
-                Seleção para presentear
-              </div>
-              <h2
-                id="products-title"
-                className="mt-2 font-display text-4xl font-extrabold tracking-tight uppercase sm:text-5xl"
-              >
-                Produtos em destaque
+              <h2 id="products-title" className="products-title font-extrabold tracking-tight">
+                Produtos em Destaque
               </h2>
-              <span className="mt-3 block h-1 w-16 bg-gold" aria-hidden="true" />
+              <span className="heading-rule block bg-gold" aria-hidden="true" />
             </div>
             <button
               type="button"
@@ -190,42 +179,15 @@ export function Storefront() {
                 setQuery("");
                 selectCategory("Todos");
               }}
-              className="flex items-center gap-1 rounded-sm text-sm font-bold text-foreground outline-hidden transition-colors hover:text-gold-dark focus-visible:ring-2 focus-visible:ring-gold"
+              className="all-products flex items-center gap-1 rounded-sm font-bold text-foreground outline-hidden transition-colors hover:text-gold-dark focus-visible:ring-2 focus-visible:ring-gold"
             >
               Ver todos os produtos
               <ChevronRight className="size-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div
-            className="mt-8 flex flex-wrap items-center gap-2"
-            aria-label="Filtrar produtos por categoria"
-          >
-            {categoryFilters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                onClick={() => setCategory(filter)}
-                className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-gold ${
-                  category === filter
-                    ? "border-brand-black bg-brand-black text-cream"
-                    : "border-border bg-card text-muted-foreground hover:border-gold hover:text-gold-dark"
-                }`}
-                aria-pressed={category === filter}
-              >
-                {filter}
-              </button>
-            ))}
-            <span
-              className="ml-auto text-xs font-semibold text-muted-foreground"
-              aria-live="polite"
-            >
-              {visibleProducts.length} {visibleProducts.length === 1 ? "produto" : "produtos"}
-            </span>
-          </div>
-
           {visibleProducts.length > 0 ? (
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="product-grid grid grid-cols-2 md:grid-cols-4">
               {visibleProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -256,6 +218,35 @@ export function Storefront() {
               </button>
             </div>
           )}
+          <details className="catalog-filters mt-6 text-xs text-muted-foreground">
+            <summary className="w-fit cursor-pointer">Filtrar produtos por categoria</summary>
+            <div
+              className="mt-3 flex flex-wrap items-center gap-2"
+              aria-label="Filtrar produtos por categoria"
+            >
+              {categoryFilters.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setCategory(filter)}
+                  className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-gold ${
+                    category === filter
+                      ? "border-brand-black bg-brand-black text-cream"
+                      : "border-border bg-card text-muted-foreground hover:border-gold hover:text-gold-dark"
+                  }`}
+                  aria-pressed={category === filter}
+                >
+                  {filter}
+                </button>
+              ))}
+              <span
+                className="ml-auto text-xs font-semibold text-muted-foreground"
+                aria-live="polite"
+              >
+                {visibleProducts.length} {visibleProducts.length === 1 ? "produto" : "produtos"}
+              </span>
+            </div>
+          </details>
         </section>
 
         <section id="atacado" className="scroll-mt-32 bg-brand-black text-cream">
