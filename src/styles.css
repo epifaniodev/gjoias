@@ -531,12 +531,19 @@
     bottom: 12px;
   }
   .benefits-inner {
+    display: flex;
+    width: 100%;
     height: auto;
-    row-gap: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-inline: 16px;
     padding-block: 22px;
   }
   .benefit,
   .benefit:first-child {
+    flex: 0 0 190px;
+    scroll-snap-align: start;
     padding: 0 8px;
     gap: 9px;
   }
