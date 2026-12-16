@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { products } from "@/data/products";
-import { favoriteProducts, searchProducts } from "@/lib/catalog";
+import { favoriteProducts, searchProducts, sortProducts } from "@/lib/catalog";
 
 describe("Busca dinâmica de produtos", () => {
+  it("ordena preços sem mudar a seleção original", () => {
+    const selected = products.slice(0, 3);
+    expect(sortProducts(selected, "menor").map((p) => p.price)).toEqual([349.9, 429.9, 459.9]);
+    expect(sortProducts(selected, "maior").map((p) => p.price)).toEqual([459.9, 429.9, 349.9]);
+    expect(selected.map((p) => p.price)).toEqual([349.9, 459.9, 429.9]);
+  });
   it("mostra nos favoritos apenas os produtos marcados com coração", () => {
     expect(favoriteProducts(products, ["relogios-duo-verde"]).map((p) => p.id)).toEqual([
       "relogios-duo-verde",

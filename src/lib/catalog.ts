@@ -1,5 +1,11 @@
 import type { CategoryFilter, Product } from "@/data/products";
 
+export function sortProducts(catalog: Product[], order: string) {
+  return [...catalog].sort((a, b) =>
+    order === "menor" ? a.price - b.price : order === "maior" ? b.price - a.price : 0,
+  );
+}
+
 export function favoriteProducts(catalog: Product[], favorites: string[]) {
   return catalog.filter((product) => favorites.includes(product.id));
 }

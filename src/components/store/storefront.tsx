@@ -23,9 +23,9 @@ import {
   logoImageUrl,
   products,
   type CategoryFilter,
-  type Product,
 } from "@/data/products";
-import { addToCart, cartItemCount, type CartLine } from "@/lib/cart";
+import { cartItemCount } from "@/lib/cart";
+import { useStore } from "@/components/store/store-context";
 import { favoriteProducts, searchProducts } from "@/lib/catalog";
 
 const benefits = [
@@ -38,9 +38,8 @@ const benefits = [
 export function Storefront() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("Todos");
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const { favorites, cart, setCart, addProduct, toggleFavorite } = useStore();
   const [favoritesOpen, setFavoritesOpen] = useState(false);
-  const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const benefitsRef = useRef<HTMLDivElement>(null);
   const [benefitsPlaying, setBenefitsPlaying] = useState(false);
@@ -101,18 +100,6 @@ export function Storefront() {
   function submitSearch() {
     setCategory("Todos");
     scrollTo("produtos");
-  }
-
-  function addProduct(product: Product) {
-    setCart((lines) => addToCart(lines, product));
-  }
-
-  function toggleFavorite(productId: string) {
-    setFavorites((current) =>
-      current.includes(productId)
-        ? current.filter((id) => id !== productId)
-        : [...current, productId],
-    );
   }
 
   return (

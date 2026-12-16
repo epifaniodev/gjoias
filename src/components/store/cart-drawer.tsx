@@ -1,4 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { Link } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 
 import { cartTotal, formatPrice, setCartQuantity, type CartLine } from "@/lib/cart";
@@ -131,6 +132,13 @@ export function CartDrawer({ open, onOpenChange, lines, onLinesChange }: CartDra
                 <Dialog.Close className="mt-5 flex w-full items-center justify-center rounded-md bg-brand-black px-6 py-3.5 text-sm font-extrabold text-cream transition-colors outline-hidden hover:bg-brand-surface focus-visible:ring-2 focus-visible:ring-gold">
                   Continuar comprando
                 </Dialog.Close>
+                <Link
+                  to="/carrinho"
+                  onClick={() => onOpenChange(false)}
+                  className="replica-gold-button mt-3"
+                >
+                  Ver meu carrinho
+                </Link>
               </div>
             </>
           )}

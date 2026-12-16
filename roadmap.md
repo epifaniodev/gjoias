@@ -16,3 +16,10 @@
 - [x] Aplicar a logo transparente no cabeçalho e rodapé.
 - [x] Mostrar as categorias em uma linha deslizável no celular.
 - [x] Exibir resultados da busca enquanto o visitante digita e verificar no navegador.
+
+## Páginas dos seis prints
+
+- [x] Criar catálogo e página de categoria com filtros e ordenação.
+- [x] Criar página de produto, favoritos e carrinho conectados.
+- [x] Recriar finalização demonstrativa sem cobrar nem enviar pedidos, conforme confirmado.
+- [x] Conferir todas as páginas no celular e computador, testar navegação e cálculos.

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 
@@ -243,6 +244,15 @@ export function Header({
               ) : null}
             </button>
           ))}
+          <Link to="/catalogo" className="px-2 py-3 text-sm font-semibold">
+            Catálogo
+          </Link>
+          <Link to="/favoritos" className="px-2 py-3 text-sm font-semibold">
+            Favoritos
+          </Link>
+          <Link to="/carrinho" className="px-2 py-3 text-sm font-semibold">
+            Carrinho
+          </Link>
           <button
             type="button"
             onClick={() => onScrollTo("atacado")}
@@ -269,6 +279,27 @@ export function Header({
               Explore as categorias da GJoias.
             </Dialog.Description>
             <nav aria-label="Categorias do menu" className="mt-6 flex flex-col">
+              <Link
+                to="/catalogo"
+                className="border-b border-border py-4 text-left font-semibold"
+                onClick={() => setMenuOpen(false)}
+              >
+                Catálogo completo
+              </Link>
+              <Link
+                to="/favoritos"
+                className="border-b border-border py-4 text-left font-semibold"
+                onClick={() => setMenuOpen(false)}
+              >
+                Página de favoritos
+              </Link>
+              <Link
+                to="/carrinho"
+                className="border-b border-border py-4 text-left font-semibold"
+                onClick={() => setMenuOpen(false)}
+              >
+                Meu Carrinho
+              </Link>
               <button
                 className="border-b border-border py-4 text-left font-semibold"
                 onClick={() => {
