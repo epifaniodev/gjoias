@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 
@@ -79,19 +79,19 @@ function SearchInput({ id, query, onQueryChange, className, onSearchSubmit }: Se
             {matches.length} {matches.length === 1 ? "produto encontrado" : "produtos encontrados"}
           </p>
           {matches.map((product) => (
-            <button
+            <Link
               key={product.id}
-              type="button"
+              to="/produto/$id"
+              params={{ id: product.id }}
               className="flex w-full items-center justify-between gap-3 rounded-sm px-2 py-3 text-left text-xs hover:bg-secondary focus-visible:ring-2 focus-visible:ring-gold"
               onClick={() => {
-                onQueryChange(product.name);
                 setResultsOpen(false);
-                onSearchSubmit();
+                onQueryChange("");
               }}
             >
               <span className="font-bold">{product.name}</span>
               <span className="shrink-0">{formatPrice(product.price)}</span>
-            </button>
+            </Link>
           ))}
           {matches.length === 0 ? (
             <p className="px-2 py-3 text-sm">Nenhum produto encontrado. Tente outro nome.</p>
@@ -114,6 +114,9 @@ export function Header({
   onScrollTo,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onSearchSubmit();
@@ -132,6 +135,7 @@ export function Header({
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Abrir menu"
+            disabled={!ready}
             className="mobile-menu-button rounded-md p-3 text-cream focus-visible:ring-2 focus-visible:ring-gold md:hidden"
           >
             <Menu className="size-6" aria-hidden="true" />
@@ -227,7 +231,8 @@ export function Header({
           <button
             type="button"
             onClick={() => onScrollTo("inicio")}
-            className="border-b-2 border-gold px-2 py-3 text-sm font-bold text-gold-dark transition-colors hover:text-gold-dark"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className="border-b-2 border-transparent px-2 py-3 text-sm font-bold transition-colors hover:text-gold-dark"
           >
             Início
           </button>
@@ -236,6 +241,7 @@ export function Header({
               key={link.value}
               type="button"
               onClick={() => selectCategory(link.value)}
+              aria-current={decodeURIComponent(pathname) === `/categoria/${link.value}` ? "page" : undefined}
               className="border-b-2 border-transparent px-2 py-3 text-sm font-semibold transition-colors hover:border-gold hover:text-gold-dark"
             >
               {link.label}
@@ -244,7 +250,7 @@ export function Header({
               ) : null}
             </button>
           ))}
-          <Link to="/catalogo" className="px-2 py-3 text-sm font-semibold">
+          <Link to="/catalogo" search={{ q: "", sort: "destaques" }} activeProps={{ "aria-current": "page" }} className="px-2 py-3 text-sm font-semibold">
             Catálogo
           </Link>
           <Link to="/favoritos" className="px-2 py-3 text-sm font-semibold">

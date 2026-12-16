@@ -41,6 +41,7 @@ use the editor.
 - Share session-only demonstration cart and favorites through StoreProvider above Outlet so navigation between storefront pages retains selections; do not persist customer data in browser storage.
 - Keep screenshot-driven page composition in store UI modules and metadata/search validation in route files so all storefront pages remain independently addressable.
 - Render PageShell once around Outlet inside StoreProvider in the root layout; page modules contain only their content so header, footer and navigation stay identical across routes.
+- Reuse the original home Header and spacious black-and-gold footer inside PageShell so all pages retain the owner's preferred storefront presentation.
 - Category navigation clears the prior search and uses the shared catalog matcher; display active categories and result counts so visitors can understand the filtered selection.
 - Use one ProductCard appearance and replica-product-grid across home, catalog, categories, favorites and related products; avoid page-specific card variants so the same product remains visually consistent.
 - Keep the floating WhatsApp contact in the global shell and its real contact destination in store data; never substitute a fabricated phone number.
