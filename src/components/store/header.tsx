@@ -271,7 +271,7 @@ export function Header({
       <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-brand-black/75" />
-          <Dialog.Content className="fixed inset-y-0 left-0 z-50 w-[85%] max-w-sm overflow-y-auto bg-background p-6 text-foreground shadow-xl">
+          <Dialog.Content className="fixed inset-y-0 left-0 z-50 w-[85%] max-w-sm overflow-y-auto bg-brand-black p-6 text-cream shadow-xl [&_nav>*]:border-cream/10 [&_nav>*]:outline-hidden [&_nav>*]:hover:text-gold [&_nav>*]:focus-visible:text-gold [&_nav>*]:focus-visible:ring-2 [&_nav>*]:focus-visible:ring-gold">
             <div className="flex items-center justify-between">
               <Dialog.Title className="text-xl font-bold">Menu</Dialog.Title>
               <Dialog.Close
@@ -281,7 +281,7 @@ export function Header({
                 <X className="size-5" />
               </Dialog.Close>
             </div>
-            <Dialog.Description className="mt-2 text-sm text-muted-foreground">
+            <Dialog.Description className="mt-2 text-sm text-cream/65">
               Explore as categorias da GJoias.
             </Dialog.Description>
             <nav aria-label="Categorias do menu" className="mt-6 flex flex-col">
