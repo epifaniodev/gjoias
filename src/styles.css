@@ -323,6 +323,33 @@
 .benefits-inner::-webkit-scrollbar {
   display: none;
 }
+.benefits-pagination {
+  display: flex;
+  justify-content: center;
+}
+.benefits-pagination button {
+  width: 28px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.benefits-pagination button span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.benefits-pagination button[aria-current="true"] span {
+  background: var(--gold-dark);
+}
+.benefits-pagination button:focus-visible {
+  outline: 2px solid var(--gold-dark);
+}
+@media (min-width: 768px) {
+  .benefits-pagination {
+    display: none;
+  }
+}
 .category-label {
   bottom: 16px;
   left: 22px;
@@ -570,19 +597,23 @@
     height: auto;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    padding-inline: 16px;
-    padding-block: 22px 30px;
+    padding-inline: 0;
+    padding-block: 22px 10px;
+    scroll-snap-type: x mandatory;
   }
   .benefit,
   .benefit:first-child {
-    flex: 0 0 190px;
+    flex: 0 0 50%;
     scroll-snap-align: start;
-    padding: 0 8px;
+    padding: 0 12px;
     gap: 9px;
   }
   .benefit-icon {
     width: 28px;
     height: 28px;
+  }
+  .benefit:nth-child(even) {
+    scroll-snap-align: none;
   }
   .benefit-title,
   .benefit-detail {

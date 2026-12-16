@@ -5,8 +5,6 @@ import {
   ChevronRight,
   CreditCard,
   Package,
-  Pause,
-  Play,
   SearchX,
   ShieldCheck,
   Truck,
@@ -43,6 +41,7 @@ export function Storefront() {
   const [cartOpen, setCartOpen] = useState(false);
   const benefitsRef = useRef<HTMLDivElement>(null);
   const [benefitsPlaying, setBenefitsPlaying] = useState(false);
+  const [benefitsPage, setBenefitsPage] = useState(0);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,32 +53,14 @@ export function Storefront() {
 
   useEffect(() => {
     if (!benefitsPlaying) return;
-    let frame = 0;
-    let previous = 0;
-    let direction = 1;
-    let position = benefitsRef.current?.scrollLeft ?? 0;
-    function advance(time: number) {
+    const timer = window.setInterval(() => {
       const strip = benefitsRef.current;
       if (strip && window.matchMedia("(max-width: 767px)").matches) {
-        const limit = strip.scrollWidth - strip.clientWidth;
-        if (previous && limit > 0) {
-          position += direction * Math.min(time - previous, 50) * 0.03;
-          if (position >= limit) {
-            position = limit;
-            direction = -1;
-          }
-          if (position <= 0) {
-            position = 0;
-            direction = 1;
-          }
-          strip.scrollLeft = position;
-        }
+        const next = strip.scrollLeft > strip.clientWidth / 2 ? 0 : 1;
+        strip.scrollTo({ left: next * strip.clientWidth, behavior: "smooth" });
       }
-      previous = time;
-      frame = window.requestAnimationFrame(advance);
-    }
-    frame = window.requestAnimationFrame(advance);
-    return () => window.cancelAnimationFrame(frame);
+    }, 3500);
+    return () => window.clearInterval(timer);
   }, [benefitsPlaying]);
 
   const visibleProducts = useMemo(
@@ -126,6 +107,13 @@ export function Storefront() {
           <div
             ref={benefitsRef}
             onTouchStart={() => setBenefitsPlaying(false)}
+            onPointerDown={() => setBenefitsPlaying(false)}
+            onFocusCapture={() => setBenefitsPlaying(false)}
+            onScroll={(event) =>
+              setBenefitsPage(
+                Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth),
+              )
+            }
             className="benefits-inner store-container grid grid-cols-2 md:grid-cols-4"
           >
             {benefits.map((benefit, index) => (
@@ -151,19 +139,28 @@ export function Storefront() {
               </div>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => setBenefitsPlaying((playing) => !playing)}
-            className="benefits-control absolute right-2 bottom-0 flex items-center gap-1 rounded-sm px-2 py-1 text-[10px] text-muted-foreground focus-visible:ring-2 focus-visible:ring-gold md:hidden"
-            aria-label={benefitsPlaying ? "Pausar benefícios" : "Reproduzir benefícios"}
-          >
-            {benefitsPlaying ? (
-              <Pause className="size-3" aria-hidden="true" />
-            ) : (
-              <Play className="size-3" aria-hidden="true" />
-            )}
-            {benefitsPlaying ? "Pausar" : "Reproduzir"}
-          </button>
+          <div className="benefits-pagination md:hidden" aria-label="Escolher benefícios">
+            {[0, 1].map((page) => (
+              <button
+                key={page}
+                type="button"
+                aria-label={`Mostrar benefícios ${page * 2 + 1} e ${page * 2 + 2}`}
+                aria-current={benefitsPage === page ? "true" : "false"}
+                onClick={() => {
+                  setBenefitsPlaying(false);
+                  const strip = benefitsRef.current;
+                  strip?.scrollTo({
+                    left: page * strip.clientWidth,
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                      ? "instant"
+                      : "smooth",
+                  });
+                }}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
         </section>
 
         <section className="category-section store-container" aria-labelledby="categories-title">
